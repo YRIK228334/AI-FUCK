@@ -44,13 +44,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    if user_text == "🎨 Сгенерировать картинку":
-        await update.message.reply_text(
-            "Напиши промпт для картинки на английском, например:\n\ncat in space, realistic",
-            reply_markup=main_menu
-        )
-        context.user_data["waiting_image"] = True
-        return
 
     if context.user_data.get("waiting_image"):
         context.user_data["waiting_image"] = False
