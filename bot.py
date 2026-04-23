@@ -1,4 +1,4 @@
-!pip install groq python-telegram-bot
+pip install groq python-telegram-bot
 
 from groq import Groq
 from telegram import Update
