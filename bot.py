@@ -38,7 +38,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if user_text == "ℹ️ Помощь":
         await update.message.reply_text(
             "Просто напиши мне сообщение — отвечу!\n\n"
-            "🎨 Сгенерировать картинку — напиши промпт на английском\n"
+          
             "🔄 Сбросить историю — очистить контекст",
             reply_markup=main_menu
         )
