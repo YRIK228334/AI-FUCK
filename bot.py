@@ -8,7 +8,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 
 TELEGRAM_TOKEN = "8697361326:AAFQeJNZeacSRNv4_P_WWbT3i9XrNGystIQ"
-GROQ_API_KEY = "5r6Ng758qowpZJdj05uDWGdyb3FYTmP7OQX3QR7Tn0JRvMhFED2TGROQ"
+GROQ_API_KEY = "gsk_5r6Ng758qowpZJdj05uDWGdyb3FYTmP7OQX3QR7Tn0JRvMhFED2TGROQ"
 
 client = Groq(api_key=GROQ_API_KEY)
 user_histories = {}
