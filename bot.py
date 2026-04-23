@@ -12,8 +12,7 @@ client = Groq(api_key=GROQ_API_KEY)
 user_histories = {}
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Привет! Пиши запрос!\n\n/reset — очистить историю")
-
+    await update.message.reply_text("Hello! Write your message!\n\n/reset - clear history")
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.message.chat_id
     user_text = update.message.text
