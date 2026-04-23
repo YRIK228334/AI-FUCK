@@ -10,12 +10,11 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, fil
 
 TELEGRAM_TOKEN = "8697361326:AAFQeJNZeacSRNv4_P_WWbT3i9XrNGystIQ"
 GROQ_API_KEY = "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"
-TOGETHER_API_KEY = "key_CaMHkHMAnnycz7QqigUPs"
+TOGETHER_API_KEY = "tgp_v1_oVEAls85YCAUvlmqSJ7ifEhjxv6adAwgPWzAQBe6fUo"
 
 client = Groq(api_key=GROQ_API_KEY)
 user_histories = {}
 
-# Главное меню
 main_menu = ReplyKeyboardMarkup(
     [
         [KeyboardButton("🎨 Сгенерировать картинку")],
@@ -25,16 +24,12 @@ main_menu = ReplyKeyboardMarkup(
 )
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(
-        "Привет! Я готов к работе 👋",
-        reply_markup=main_menu
-    )
+    await update.message.reply_text("Привет! Я готов к работе 👋", reply_markup=main_menu)
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.message.chat_id
     user_text = update.message.text
 
-    # Обработка кнопок меню
     if user_text == "🔄 Сбросить историю":
         user_histories[user_id] = []
         await update.message.reply_text("История очищена! ✅", reply_markup=main_menu)
@@ -50,14 +45,17 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     if user_text == "🎨 Сгенерировать картинку":
-        await update.message.reply_text("Напиши промпт для картинки на английском, например:\n\n`cat in space, realistic`", reply_markup=main_menu)
+        await update.message.reply_text(
+            "Напиши промпт для картинки на английском, например:\n\ncat in space, realistic",
+            reply_markup=main_menu
+        )
         context.user_data["waiting_image"] = True
         return
 
-    # Если ждём промпт для картинки
     if context.user_data.get("waiting_image"):
         context.user_data["waiting_image"] = False
         await context.bot.send_chat_action(chat_id=user_id, action="upload_photo")
+        data = {}
         try:
             response = requests.post(
                 "https://api.together.xyz/v1/images/generations",
@@ -73,13 +71,13 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     "height": 1024,
                 }
             )
-            image_url = response.json()["data"][0]["url"]
+            data = response.json()
+            image_url = data["data"][0]["url"]
             await update.message.reply_photo(photo=image_url, caption=f"🎨 {user_text}", reply_markup=main_menu)
         except Exception as e:
-            await update.message.reply_text(f"Ошибка: {e}", reply_markup=main_menu)
+            await update.message.reply_text(f"Полная ошибка: {e}\nОтвет: {data}", reply_markup=main_menu)
         return
 
-    # Обычный чат с AI
     if user_id not in user_histories:
         user_histories[user_id] = []
 
