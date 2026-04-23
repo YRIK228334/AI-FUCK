@@ -31,7 +31,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply = response.choices[0].message.content
         user_histories[user_id].append({"role": "assistant", "content": reply})
         await update.message.reply_text(reply)
-except Exception as e:
+    except Exception as e:
     err = str(e).encode('utf-8', errors='replace').decode('ascii', errors='replace')
     await update.message.reply_text(f"Error: {err}")
 
