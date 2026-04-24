@@ -10,7 +10,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, fil
 
 TELEGRAM_TOKEN = "8697361326:AAFQeJNZeacSRNv4_P_WWbT3i9XrNGystIQ"
 GROQ_API_KEY = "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"
-TOGETHER_API_KEY = "tgp_v1_oVEAls85YCAUvlmqSJ7ifEhjxv6adAwgPWzAQBe6fUo"
+
 
 client = Groq(api_key=GROQ_API_KEY)
 user_histories = {}
