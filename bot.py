@@ -15,9 +15,7 @@ TOGETHER_API_KEY = "tgp_v1_oVEAls85YCAUvlmqSJ7ifEhjxv6adAwgPWzAQBe6fUo"
 client = Groq(api_key=GROQ_API_KEY)
 user_histories = {}
 
-main_menu = ReplyKeyboardMarkup(
-    [
-        [KeyboardButton("🎨 Сгенерировать картинку")],
+main_menu = 
         [KeyboardButton("🔄 Сбросить историю"), KeyboardButton("ℹ️ Помощь")],
     ],
     resize_keyboard=True
